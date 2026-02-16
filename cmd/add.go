@@ -1,6 +1,3 @@
-/*
-Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-*/
 package cmd
 
 import (
@@ -16,7 +13,7 @@ var addCmd = &cobra.Command{
 	Short: "\nadd a todo-item",
 	Long: `
 \neg:
-    ./todo_cli -p 2 -t 买大馒头 -p 去东边铺买 88 个`,
+    ./todo_cli -p 2 -t shopping -p buy shoes`,
 	Run: runAddCommand,
 }
 
@@ -24,14 +21,14 @@ func runAddCommand(cmd *cobra.Command, args []string) {
 	// priority flag 解析
 	priority, err := cmd.Flags().GetInt("priority")
 	if err != nil {
-		err = clierr.New("add", "--priority / -p", "flag 解析错误", err)
+		err = clierr.New("add", "--priority / -p", "flag parse error", err)
 		fmt.Println(err)
 		return
 	}
 
 	// 判断 priority 是否合法
 	if priority < 0 || priority > 3 {
-		err = clierr.New("add", "--priority / -p", "priority 不合法，应该为 (0, 1, 2, 3)", nil)
+		err = clierr.New("add", "--priority / -p", "priority invalid，should be 0, 1, 2, 3", nil)
 		fmt.Println(err)
 		return
 	}
@@ -39,7 +36,7 @@ func runAddCommand(cmd *cobra.Command, args []string) {
 	// description flag 解析
 	description, err := cmd.Flags().GetString("description")
 	if err != nil {
-		err = clierr.New("add", "--description / -d", "flag 解析错误", err)
+		err = clierr.New("add", "--description / -d", "flag parse error", err)
 		fmt.Println(err)
 		return
 	}
@@ -47,7 +44,7 @@ func runAddCommand(cmd *cobra.Command, args []string) {
 	// title flag 解析
 	title, err := cmd.Flags().GetString("title")
 	if err != nil {
-		err = clierr.New("add", "--title / -t", "flag 解析错误", err)
+		err = clierr.New("add", "--title / -t", "flag parse error", err)
 		fmt.Println(err)
 		return
 	}
@@ -56,7 +53,7 @@ func runAddCommand(cmd *cobra.Command, args []string) {
 	var tl model.ToDoList
 	tl, err = model.Load(tl)
 	if err != nil {
-		err = clierr.New("add", " ", "db_file 读取错误", err)
+		err = clierr.New("add", " ", "reading `db_file` error", err)
 		fmt.Println(err)
 		return
 	}
@@ -67,7 +64,7 @@ func runAddCommand(cmd *cobra.Command, args []string) {
 
 	// 保存 db_file
 	if err = tl.Save(); err != nil {
-		err = clierr.New("add", " ", "db_file 保存错误", err)
+		err = clierr.New("add", " ", "save `db_file` error", err)
 		fmt.Println(err)
 		return
 	}
