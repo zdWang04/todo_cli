@@ -90,7 +90,7 @@ func init() {
 
 	modifyCmd.Flags().IntP("index", "i", 1, "the index of todo-item that to be modified")
 	modifyCmd.Flags().BoolP("done", "d", false, "mark done todo-item")
-	modifyCmd.Flags().StringP("description", "dd", "", "modify description")
+	modifyCmd.Flags().StringP("description", "s", "", "modify description")
 	modifyCmd.Flags().StringP("title", "t", "", "modify title")
 	modifyCmd.Flags().IntP("priority", "p", 0, "modify priority")
 
