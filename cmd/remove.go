@@ -44,8 +44,7 @@ func runRemoveCmd(cmd *cobra.Command, args []string) {
 	fmt.Println("------------------Delete------------------")
 	tl = slices.Delete(tl, index-1, index)
 
-	err = tl.Save()
-	if err != nil {
+	if err = tl.Save(); err != nil {
 		err = clierr.New("remove", "index", "db_file 读取错误", err)
 		fmt.Print(err)
 		return
